@@ -20,12 +20,19 @@ USE dolphin_crm;
 */
 
 CREATE TABLE IF NOT EXISTS users (
+    -- Unique ID for each user.
     id INT AUTO_INCREMENT PRIMARY KEY,
+    -- User's first name.
     firstname VARCHAR(100) NOT NULL,
+    -- User's last name.
     lastname VARCHAR(100) NOT NULL,
+    -- Hashed password used for login authentication.
     password VARCHAR(255) NOT NULL,
+   -- User's email address. Each email must be unique.
     email VARCHAR(150) NOT NULL UNIQUE,
+   -- User's role: Admin or Member.
     role VARCHAR(20) NOT NULL DEFAULT 'Member',
+   -- Date and time the user account was created.
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -36,20 +43,34 @@ CREATE TABLE IF NOT EXISTS users (
 */
 
 CREATE TABLE IF NOT EXISTS contacts (
+   -- Unique ID for each contact.
     id INT AUTO_INCREMENT PRIMARY KEY,
+   -- Contact's title
     title VARCHAR(20) NOT NULL,
+   -- Contact's first name.
     firstname VARCHAR(100) NOT NULL,
+   -- Contact's last name.
     lastname VARCHAR(100) NOT NULL,
+    -- Contact's email address.
     email VARCHAR(150) NOT NULL,
+    -- Contact's telephone number.
     telephone VARCHAR(30) NOT NULL,
+   -- Name of the company associated with the contact.
     company VARCHAR(150) NOT NULL,
+    -- Contact type: Sales Lead or Support.
     type VARCHAR(30) NOT NULL,
+   -- ID of the user currently assigned to this contact.
     assigned_to INT NOT NULL,
+    -- ID of the user who created this contact.
     created_by INT NOT NULL,
+    -- Date and time the contact was created.
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    -- Date and time the contact was last updated.
+    -- Automatically changes when the contact is updated.
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
+    -- Establish relationship with the users table.
     FOREIGN KEY (assigned_to) REFERENCES users(id),
     FOREIGN KEY (created_by) REFERENCES users(id)
 ) ENGINE=InnoDB;
@@ -61,12 +82,18 @@ CREATE TABLE IF NOT EXISTS contacts (
 */
 
 CREATE TABLE IF NOT EXISTS notes (
+    -- Unique ID for each note. 
     id INT AUTO_INCREMENT PRIMARY KEY,
+    -- ID of the contact that the note belongs to.
     contact_id INT NOT NULL,
+    -- The note or comment.
     comment TEXT NOT NULL,
+    -- ID of the user who created the note.
     created_by INT NOT NULL,
+    -- Date and time the note was added.
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
+    -- Establish relationships with contacts and users.
     FOREIGN KEY (contact_id) REFERENCES contacts(id),
     FOREIGN KEY (created_by) REFERENCES users(id)
 ) ENGINE=InnoDB;
