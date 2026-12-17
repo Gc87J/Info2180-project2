@@ -112,6 +112,6 @@ VALUES (
     'Admin',
     'User',
     'admin@project2.com',
-    '$2y$12$L.ZC5u.YQ1LAAt7BKZHwpOhYdPPsW1KSrC9C7qC4yT5pDcWFswY/6',
+    '$2y$10$7s3O3eOuStkDVne6XYkwzOZxzbFj67yT6jFwlqJ1Mvja3clkVMBOu',
     'Admin'
 );
