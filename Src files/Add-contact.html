@@ -1,1 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Contact - Dolphin CRM</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
+    <main>
+        <!-- Page heading -->
+        <h1>Add Contact</h1>
+
+        <!-- Contact creation form -->
+        <form id="add-contact-form">
+
+            <!-- Contact title -->
+            <div>
+                <label for="title">Title</label>
+                <select id="title" name="title" required>
+                    <option value="">Select a title</option>
+                    <option value="Mr">Mr</option>
+                    <option value="Mrs">Mrs</option>
+                    <option value="Ms">Ms</option>
+                    <option value="Dr">Dr</option>
+                </select>
+            </div>
+
+            <!-- Contact personal information -->
+            <div>
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" name="firstname" required>
+            </div>
+
+            <div>
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" required>
+             </div>
+
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div>
+                <label for="telephone">Telephone</label>
+                <input type="tel" id="telephone" name="telephone" required>
+            </div>
+
+            <!-- Contact company information -->
+            <div>
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" required>
+            </div>
+
+            <!-- Contact type -->
+            <div>
+                <label for="type">Type</label>
+                <select id="type" name="type" required>
+                    <option value="">Select a type</option>
+                    <option value="Sales Lead">Sales Lead</option>
+                    <option value="Support">Support</option>
+                </select>
+            </div>
+
+            <!-- Assign contact to a user -->
+            <div>
+                <label for="assigned_to">Assigned To</label>
+                <select id="assigned_to" name="assigned_to" required>
+                    <option value="">Select a user</option>
+                </select>
+            </div>
+
+            <button type="submit">Save Contact</button>
+
+        </form>
+
+        <!-- Displays form submission messages -->
+        <p id="form-message"></p>
+    </main>
+
+    <!-- JavaScript file -->
+    <script src="app.js"></script>
+</body>
+</html>
