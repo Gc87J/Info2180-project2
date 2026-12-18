@@ -28,4 +28,46 @@ if ($action === 'get_users') {
         ]);
     }
 }
+
+// Save a new contact to the database.
+elseif ($action === 'add_contact' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        $data = json_decode(file_get_contents('php://input'), true);
+
+        $stmt = $conn->prepare(
+            "INSERT INTO contacts (
+                title, firstname, lastname, email, telephone,
+                company, type, assigned_to, created_by
+            ) VALUES (
+                :title, :firstname, :lastname, :email, :telephone,
+                :company, :type, :assigned_to, :created_by
+            )"
+        );
+
+        $stmt->execute([
+            ':title' => $data['title'],
+            ':firstname' => $data['firstname'],
+            ':lastname' => $data['lastname'],
+            ':email' => $data['email'],
+            ':telephone' => $data['telephone'],
+            ':company' => $data['company'],
+            ':type' => $data['type'],
+            ':assigned_to' => $data['assigned_to'],
+            ':created_by' => 1
+        ]);
+
+        echo json_encode([
+            'success' => true,
+            'message' => 'Contact added successfully.'
+        ]);
+
+    } catch (PDOException $e) {
+        http_response_code(500);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Unable to save contact.'
+        ]);
+    }
+}   
 ?>
