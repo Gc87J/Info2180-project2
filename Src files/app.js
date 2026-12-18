@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         const option = document.createElement('option');
 
                         option.value = user.id;
-                        option.textContent = user.firstName + ' ' + user.lastname;
+                        option.textContent = user.firstname + ' ' + user.lastname;
 
                         assignedTo.appendChild(option);
                     });
