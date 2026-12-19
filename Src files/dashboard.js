@@ -1,6 +1,6 @@
 // ===== dashboard.js =====
-// Set to false once get_contacts.php is working with the real database
-const USE_MOCK = true;
+
+const USE_MOCK = false;
 
 const CURRENT_USER_ID = 1; // fake logged-in user (mock mode only)
 
