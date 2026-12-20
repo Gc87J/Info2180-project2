@@ -109,3 +109,17 @@ document.querySelectorAll('[data-filter]').forEach(link => {
 
 // Load everything when the page opens
 document.addEventListener('DOMContentLoaded', () => loadContacts('all'));
+
+// Logout: call logout.php, then go to the login page
+const logoutLink = document.querySelector('#logout-link');
+if (logoutLink) {
+  logoutLink.addEventListener('click', async e => {
+    e.preventDefault();
+    try {
+      await fetch('logout.php');
+    } catch (err) {
+      // even if the request fails, still send them to login
+    }
+    window.location.href = 'login.php';
+  });
+}
