@@ -1,1 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Details | Dolphin CRM</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="Contact-details.css">
+</head>
+<body class="contact-page">
+    <header class="topbar">Dolphin CRM</header>
 
+    <div class="layout">
+        <nav class="sidebar">
+            <a href="DashBoard.html">Home</a>
+            <a href="Add-contact.html">New Contact</a>
+            <a href="Users.html">Users</a>
+            <a href="dolphins.php?action=logout">Logout</a>
+        </nav>
+
+        <main class="content">
+            <p id="page-message" role="status"></p>
+
+            <section id="contact-header" class="contact-header">
+                <div>
+                    <h1 id="contact-name">Loading...</h1>
+                    <p id="contact-created" class="muted"></p>
+                    <p id="contact-updated" class="muted"></p>
+                </div>
+                <div class="contact-actions">
+                    <button type="button" id="assign-btn" class="btn btn-green">Assign to me</button>
+                    <button type="button" id="switch-btn" class="btn btn-yellow">Switch type</button>
+                </div>
+            </section>
+
+            <section class="contact-info">
+                <div>
+                    <h3>Email</h3>
+                    <p id="contact-email"></p>
+                </div>
+                <div>
+                    <h3>Telephone</h3>
+                    <p id="contact-telephone"></p>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <p id="contact-company"></p>
+                </div>
+                <div>
+                    <h3>Assigned To</h3>
+                    <p id="contact-assigned"></p>
+                </div>
+            </section>
+
+            <section class="notes">
+                <h2>Notes</h2>
+                <div id="notes-list"></div>
+
+                <form id="add-note-form" class="note-form">
+                    <label for="note-comment" id="note-label">Add a note</label>
+                    <textarea id="note-comment" name="comment" rows="4"
+                              placeholder="Enter details here" required></textarea>
+                    <p id="note-message" role="status"></p>
+                    <button type="submit" class="btn btn-primary">Add Note</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="Contact-details.js"></script>
+</body>
+</html>
