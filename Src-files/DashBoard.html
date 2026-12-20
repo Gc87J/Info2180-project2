@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Dolphin CRM</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">🐬 Dolphin CRM</header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="DashBoard.html">Home</a>
+      <a href="Add-contact.html">New Contact</a>
+      <a href="Users.html" id="users-link">Users</a>
+      <hr>
+      <a href="#" id="logout-link">Logout</a>
+    </nav>
+
+    <main class="content" id="content">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <a href="Add-contact.html" class="btn-primary">+ Add Contact</a>
+      </div>
+
+      <div class="card">
+        <div class="filters">
+          <strong>Filter By:</strong>
+          <a href="#" data-filter="all" class="active">All</a>
+          <a href="#" data-filter="sales">Sales Leads</a>
+          <a href="#" data-filter="support">Support</a>
+          <a href="#" data-filter="mine">Assigned to me</a>
+        </div>
+
+        <table class="contacts-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Company</th>
+              <th>Type</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="contacts-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
