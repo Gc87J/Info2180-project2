@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if (!empty($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: DashBoard.html ');
     exit;
 }
 ?>
@@ -58,7 +58,7 @@ if (!empty($_SESSION['user_id'])) {
         const data = await res.json();
 
         if (data.success) {
-            window.location.href = 'index.php';
+            window.location.href = 'DashBoard.html';
         } else {
             errorBox.textContent = data.error;
         }
