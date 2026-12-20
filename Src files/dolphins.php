@@ -53,7 +53,7 @@ elseif ($action === 'add_contact' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             ':company' => $data['company'],
             ':type' => $data['type'],
             ':assigned_to' => $data['assigned_to'],
-            ':created_by' => 1
+            ':created_by' => $_SESSION['user_id']
         ]);
 
         echo json_encode([
