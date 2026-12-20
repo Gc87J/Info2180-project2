@@ -1,0 +1,127 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+/* Top bar */
+.topbar {
+  background: linear-gradient(90deg, #0e7490, #4338ca);
+  color: #fff;
+  padding: 18px 24px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+/* Layout */
+.layout { display: flex; min-height: calc(100vh - 60px); }
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background: #134e5e;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar a {
+  color: #d9f3f7;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-left: 4px solid transparent;
+}
+.sidebar a:hover {
+  background: rgba(255, 255, 255, .1);
+  border-left-color: #67e8f9;
+}
+.sidebar hr {
+  width: 80%;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  margin: 10px auto;
+}
+
+/* Main content */
+.content { flex: 1; padding: 28px; }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.page-header h1 { margin: 0; font-size: 26px; color: #3730a3; }
+
+.btn-primary {
+  background: #4f46e5;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #4338ca; }
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e7ff;
+  font-size: 14px;
+}
+.filters a {
+  color: #64748b;
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+.filters a:hover { color: #4338ca; }
+.filters a.active {
+  color: #4338ca;
+  font-weight: 600;
+  border-bottom: 2px solid #4338ca;
+}
+
+/* Table */
+.contacts-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.contacts-table th {
+  text-align: left;
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.contacts-table td { padding: 12px; border-top: 1px solid #eef0f6; }
+.contacts-table tr:hover td { background: #f8faff; }
+.contacts-table a { color: #4338ca; text-decoration: none; font-weight: 500; }
+.contacts-table a:hover { text-decoration: underline; }
+
+/* Type badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge.sales { background: #fde68a; color: #78350f; }
+.badge.support { background: #c7d2fe; color: #312e81; }
