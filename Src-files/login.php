@@ -41,7 +41,7 @@ if (!empty($_SESSION['user_id'])) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dolphin CRM – Login</title>
+    <title>Dolphin CRM Login</title>
 </head>
 <body>
     <h1>Login</h1>
