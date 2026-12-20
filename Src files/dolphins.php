@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once 'database.php';
 
 header('Content-Type: application/json');
@@ -32,6 +33,15 @@ if ($action === 'get_users') {
 // Save a new contact to the database.
 elseif ($action === 'add_contact' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
+        // Check whether a user is logged in.
+        if (!isset($_SESSION['user_id'])) {
+            http_response_code(401);
+            echo json_encode([
+                'success' => false,
+                'message' => 'You must be logged in to add a contact.'
+            ]);
+            exit;
+        }
         $data = json_decode(file_get_contents('php://input'), true);
 
         $stmt = $conn->prepare(
@@ -53,7 +63,7 @@ elseif ($action === 'add_contact' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             ':company' => $data['company'],
             ':type' => $data['type'],
             ':assigned_to' => $data['assigned_to'],
-            ':created_by' => 1
+            ':created_by' => $_SESSION['user_id']
         ]);
 
         echo json_encode([
