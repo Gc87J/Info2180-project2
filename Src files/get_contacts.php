@@ -2,9 +2,6 @@
 session_start();
 require_once 'database.php';   // must create a $conn connection
 
-// TEMP until real login is merged: delete this line later
-$_SESSION['user_id'] = $_SESSION['user_id'] ?? 1;
-
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     exit;
