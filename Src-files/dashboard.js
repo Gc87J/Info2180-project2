@@ -23,7 +23,7 @@ async function getContacts(filter) {
 
   const res = await fetch('get_contacts.php?filter=' + encodeURIComponent(filter));
   if (res.status === 401) {
-    window.location.href = 'User-login.html'; // not logged in
+    window.location.href = 'login.php'; // not logged in
     return [];
   }
   return res.json();
