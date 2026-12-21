@@ -35,21 +35,32 @@ if (!empty($_SESSION['user_id'])) {
 <head>
     <meta charset="UTF-8">
     <title>Dolphin CRM – Login</title>
+    <link rel="stylesheet" href="login.css">
 </head>
-<body>
-    <h1>Login</h1>
-    <form id="login-form">
-        <input type="email" name="email" placeholder="Email address" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Login</button>
-        <p id="error" style="color:red;"></p>
-    </form>
+<body class="login-page">
+
+    <header class="topbar">🐬 Dolphin CRM</header>
+
+    <main class="login-container">
+        <h1>Login</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+            <p id="error" class="error-message" hidden></p>
+        </form>
+    </main>
 
     <script>
     document.getElementById('login-form').onsubmit = async (e) => {
         e.preventDefault();
         const errorBox = document.getElementById('error');
         errorBox.textContent = '';
+        errorBox.hidden = true;
 
         const res = await fetch('login.php', {
             method: 'POST',
@@ -61,6 +72,7 @@ if (!empty($_SESSION['user_id'])) {
             window.location.href = 'DashBoard.html';
         } else {
             errorBox.textContent = data.error;
+            errorBox.hidden = false;
         }
     };
     </script>

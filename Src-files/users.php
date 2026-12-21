@@ -2,74 +2,83 @@
 require 'db.php';
 
 if (empty($_SESSION['user_id'])) { header('Location: login.php'); exit; }
-if ($_SESSION['role'] !== 'Admin') { header('Location: index.php'); exit; }
+if ($_SESSION['role'] !== 'Admin') { header('Location: DashBoard.html'); exit; }
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Dolphin CRM – Users</title>
+    <link rel="stylesheet" href="users.css">
 </head>
-<body>
-    <header>
-        <strong>🐬 Dolphin CRM</strong>
-        <span> | <?= htmlspecialchars($_SESSION['name']) ?> (<?= htmlspecialchars($_SESSION['role']) ?>)</span>
+<body class="users-page">
+
+    <header class="topbar">
+        🐬 Dolphin CRM
+        <small><?= htmlspecialchars($_SESSION['name']) ?> (<?= htmlspecialchars($_SESSION['role']) ?>)</small>
     </header>
 
-    <nav>
-        <a href="index.php">Home</a>
-        <a href="users.php">Users</a>
-        <a href="#" id="logout-link">Logout</a>
-    </nav>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="DashBoard.html">Home</a>
+            <a href="users.php" class="active">Users</a>
+            <a href="#" id="logout-link">Logout</a>
+        </aside>
 
-    <main>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h1>Users</h1>
-            <button id="toggle-add-user">+ Add User</button>
-        </div>
+        <main class="content">
+            <div class="page-header">
+                <h1>Users</h1>
+                <button class="btn-primary" id="toggle-add-user">+ Add User</button>
+            </div>
 
-        <section id="add-user-panel" hidden>
-            <h2>New User</h2>
-            <form id="add-user-form">
-                <div>
-                    <label>First Name</label>
-                    <input type="text" name="firstname" placeholder="Jane" required>
-                </div>
-                <div>
-                    <label>Last Name</label>
-                    <input type="text" name="lastname" placeholder="Doe" required>
-                </div>
-                <div>
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="something@example.com" required>
-                </div>
-                <div>
-                    <label>Password</label>
-                    <input type="password" name="password" required>
-                    <small>Min 8 chars, 1 uppercase, 1 lowercase, 1 number.</small>
-                </div>
-                <div>
-                    <label>Role</label>
-                    <select name="role">
-                        <option value="Member">Member</option>
-                        <option value="Admin">Admin</option>
-                    </select>
-                </div>
+            <section id="add-user-panel" class="card" hidden>
+                <h2>New User</h2>
+                <form id="add-user-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" name="firstname" placeholder="Jane" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" name="lastname" placeholder="Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" placeholder="something@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" name="password" required>
+                            <small>Min 8 chars, 1 uppercase, 1 lowercase, 1 number.</small>
+                        </div>
+                    </div>
 
-                <button type="submit">Save</button>
-                <p id="feedback" style="color:red;"></p>
-            </form>
-        </section>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select name="role">
+                            <option value="Member">Member</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
 
-        <table border="1" cellpadding="8">
-            <thead>
-                <tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr>
-            </thead>
-            <tbody id="users-tbody">
-                <tr><td colspan="4">Loading…</td></tr>
-            </tbody>
-        </table>
-    </main>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save</button>
+                    </div>
+                    <p id="feedback"></p>
+                </form>
+            </section>
+
+            <table class="users-table">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr>
+                </thead>
+                <tbody id="users-tbody">
+                    <tr><td colspan="4">Loading…</td></tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
 
     <script>
     const tbody = document.getElementById('users-tbody');
@@ -90,7 +99,7 @@ if ($_SESSION['role'] !== 'Admin') { header('Location: index.php'); exit; }
     async function loadUsers() {
         tbody.innerHTML = '<tr><td colspan="4">Loading…</td></tr>';
         try {
-            const res = await fetch('get_users.php');
+            const res = await fetch('get_user.php');
             const data = await res.json();
 
             if (!data.success || data.users.length === 0) {
@@ -153,3 +162,5 @@ if ($_SESSION['role'] !== 'Admin') { header('Location: index.php'); exit; }
     </script>
 </body>
 </html>
+
+

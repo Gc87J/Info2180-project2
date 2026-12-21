@@ -1,0 +1,238 @@
+/* Users page only. Scoped to .users-page so it never conflicts with teammates' CSS. */
+
+.users-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+/* Top bar — same as login */
+.users-page .topbar {
+    background: linear-gradient(90deg, #0e7490, #4338ca);
+    color: #fff;
+    padding: 18px 24px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.users-page .topbar small {
+    font-weight: 400;
+    font-size: 14px;
+    opacity: .85;
+    margin-left: 10px;
+}
+
+/* Layout */
+.users-page .layout {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.users-page .sidebar {
+    width: 200px;
+    background: #134e5e;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.users-page .sidebar a {
+    color: #d9f3f7;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-left: 4px solid transparent;
+}
+
+.users-page .sidebar a:hover {
+    background: rgba(255, 255, 255, .1);
+    border-left-color: #67e8f9;
+}
+
+.users-page .sidebar a.active {
+    background: rgba(255, 255, 255, .12);
+    border-left-color: #67e8f9;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Main content */
+.users-page .content {
+    flex: 1;
+    padding: 28px;
+}
+
+.users-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.users-page .page-header h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #3730a3;
+}
+
+/* Primary button — same as login */
+.users-page .btn-primary {
+    background: #4f46e5;
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .1s, background .2s;
+}
+
+.users-page .btn-primary:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.users-page .btn-primary:focus-visible {
+    outline: 2px solid #0ea5e9;
+    outline-offset: 2px;
+}
+
+/* Card — same look as login-container */
+.users-page .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, .08);
+    margin-bottom: 24px;
+    max-width: 640px;
+}
+
+.users-page .card h2 {
+    margin: 0 0 22px;
+    font-size: 22px;
+    color: #3730a3;
+}
+
+/* Form */
+.users-page .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.users-page .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.users-page .form-group label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #0369a1;
+}
+
+.users-page .form-group input,
+.users-page .form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.users-page .form-group input:focus,
+.users-page .form-group select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .15);
+    background: #fff;
+}
+
+.users-page .form-group small {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.users-page .form-actions {
+    margin-top: 8px;
+}
+
+.users-page #feedback {
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Users table — clean, matching the login card look */
+.users-page .users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, .08);
+}
+
+.users-page .users-table th {
+    text-align: left;
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 14px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.users-page .users-table td {
+    padding: 14px 16px;
+    border-top: 1px solid #eef0f6;
+}
+
+.users-page .users-table tr:hover td {
+    background: #f8faff;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+    .users-page .layout {
+        flex-direction: column;
+    }
+
+    .users-page .sidebar {
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 8px;
+    }
+
+    .users-page .sidebar a {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        padding: 8px 12px;
+    }
+
+    .users-page .sidebar a:hover,
+    .users-page .sidebar a.active {
+        border-left: none;
+        border-bottom-color: #67e8f9;
+    }
+
+    .users-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
