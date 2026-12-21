@@ -1,0 +1,110 @@
+
+/* ---------- Page layout ---------- */
+.add-contact-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.add-contact-page main {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.12);
+}
+
+/* ---------- Page heading ---------- */
+.add-contact-page h1 {
+    margin: 0 0 24px;
+    padding: 20px 24px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 1.7rem;
+}
+
+/* ---------- Contact form ---------- */
+.add-contact-page #add-contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.add-contact-page #add-contact-form > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-contact-page label {
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #0369a1;
+}
+
+.add-contact-page input,
+.add-contact-page select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.add-contact-page input:focus,
+.add-contact-page select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* ---------- Save button ---------- */
+.add-contact-page button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.add-contact-page button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.add-contact-page button:focus-visible {
+    outline: 2px solid #0ea5e9;
+    outline-offset: 3px;
+}
+
+/* ---------- Form message ---------- */
+.add-contact-page #form-message {
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 650px) {
+    .add-contact-page main {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .add-contact-page #add-contact-form {
+        grid-template-columns: 1fr;
+    }
+}
